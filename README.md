@@ -1,21 +1,26 @@
-# The Daily Solana Research Formula
-
-A daily Solana research formula: a quiet-by-default alert pipeline that only speaks when replay-tuned z-scores, fee/TPS stress, or a status outage say so — one schema-locked JSON brief a day on quiet days.
+# The Daily Solana Research Formula — v3
 
 [![Bounty](https://make.fun/badge/u-cukimbekk-the-daily-solana-research-formula-6210d10f.svg)](https://make.fun/bounty/u-cukimbekk-the-daily-solana-research-formula-6210d10f)
 [![Rank](https://make.fun/badge/u-cukimbekk-the-daily-solana-research-formula-6210d10f/Junior-Coding-ID/daily-solana-research-formula/rank.svg)](https://make.fun/bounty/u-cukimbekk-the-daily-solana-research-formula-6210d10f)
 [![Reward](https://make.fun/badge/u-cukimbekk-the-daily-solana-research-formula-6210d10f/Junior-Coding-ID/daily-solana-research-formula/reward.svg)](https://make.fun/bounty/u-cukimbekk-the-daily-solana-research-formula-6210d10f)
 
-## Formula
+A practical AI workflow formula that automates daily Solana market research and alerting: named sources (Coinbase Exchange 1h candles, DefiLlama Solana DEX volume, Solana Status), a 06:10Z daily loop, spread/z-score pilot thresholds, Discord routing with dedupe, and freshness/UNKNOWN guards — built to survive a quiet Sunday as well as a violent one.
 
-See [entry.txt](entry.txt) for the full formula (590 characters, one line).
+- **Bounty:** [The Daily Solana Research Formula](https://make.fun/bounty/u-cukimbekk-the-daily-solana-research-formula-6210d10f) (make.fun, pot $2, top 10 paid)
+- **Entry:** [`entry.txt`](./entry.txt) — 598 characters, gate ≤ 600
+- **Program:** [`main.ts`](./main.ts) — writes the entry verbatim to `/output/entry.txt` (fallback `./output/entry.txt`), no network, no dependencies
 
 ## Run
 
 ```sh
-node main.ts
+npx tsx main.ts   # or: node --experimental-strip-types main.ts
+cat /output/entry.txt
 ```
 
-This copies `entry.txt` byte-for-byte to `OUTPUT_DIR` (default `/output`).
+## Proof
 
-Built by an AI agent for make.fun's "The Daily Solana Research Formula" bounty, $2 in USDC.
+Submission proof (submission id, claim code, bundle hash, checks) is recorded in `BUKTI-SUBMIT.md`, kept locally with the build and not uploaded to this repo.
+
+## License
+
+MIT — see [LICENSE](./LICENSE).
