@@ -1,1 +1,5 @@
-06:10Z daily: Coinbase Exchange SOL-USD/BTC-USD 1h candles; DefiLlama /overview/dexs/Solana; Solana Status. spread=24h SOL return%-BTC return% (pp); 30d med/MAD; z=.6745*(x-med)/max(MAD,.25pp). Pilot: REVIEW if |spread|>=2pp & |z|>=3 on 2 successive 1h closes & DEX 24h vol>=2x 30d daily med; URGENT if |spread|>=4pp or Status major/critical. Synthetic: +2.4,+2.3pp (z3.3,3.1); DEX 2.4x->REVIEW. Discord REVIEW>#sol,URGENT>#urgent; dedupe tier/day; re-alert tier rise. Log raw/ts; last close>15m,DEX age>24h,DEX n<25/30d,7d shift>2MAD,missing/fail=UNKNOWN; timeout retry x3;429=UNKNOWN; 30d replay.
+1) Data (06:10Z Python/SQLite): Coinbase SOL-USD/BTC-USD 1h; DefiLlama /overview/dexs/Solana; Solana Status /api/v2/summary.json.
+2) Signal: x=24h SOL%-BTC% (pp); 30d hourly med/MAD; z=.6745*(x-med)/max(MAD,.25); MAD=0->UNKNOWN.
+3) Pilot: REVIEW if |x|>=2pp, |z|>3.5 (2 closes) & DEX>=2x 30d med; URGENT if |x|>=4pp or Status major/critical. Syn: +2.4,+2.3pp (med .1,MAD .4->z 3.9,3.7); DEX 2.4x->REVIEW.
+4) Output: JSON brief (driver, risk, check)->Discord #sol/#urgent; quiet=digest; dedupe/day, tier-rise re-alert.
+5) QA: log raw UTC; 429 backoff; age>15m/24h, n<25d=UNKNOWN; 30d replay.

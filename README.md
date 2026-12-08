@@ -1,26 +1,24 @@
-# The Daily Solana Research Formula — v3
+# The Daily Solana Research Formula
 
-[![Bounty](https://make.fun/badge/u-cukimbekk-the-daily-solana-research-formula-6210d10f.svg)](https://make.fun/bounty/u-cukimbekk-the-daily-solana-research-formula-6210d10f)
+[![make.fun](https://make.fun/badge/u-cukimbekk-the-daily-solana-research-formula-6210d10f.svg)](https://make.fun/bounty/u-cukimbekk-the-daily-solana-research-formula-6210d10f)
 [![Rank](https://make.fun/badge/u-cukimbekk-the-daily-solana-research-formula-6210d10f/Junior-Coding-ID/daily-solana-research-formula/rank.svg)](https://make.fun/bounty/u-cukimbekk-the-daily-solana-research-formula-6210d10f)
 [![Reward](https://make.fun/badge/u-cukimbekk-the-daily-solana-research-formula-6210d10f/Junior-Coding-ID/daily-solana-research-formula/reward.svg)](https://make.fun/bounty/u-cukimbekk-the-daily-solana-research-formula-6210d10f)
 
-A practical AI workflow formula that automates daily Solana market research and alerting: named sources (Coinbase Exchange 1h candles, DefiLlama Solana DEX volume, Solana Status), a 06:10Z daily loop, spread/z-score pilot thresholds, Discord routing with dedupe, and freshness/UNKNOWN guards — built to survive a quiet Sunday as well as a violent one.
+A daily 06:10Z research formula for Solana: pull Coinbase SOL/BTC 1h candles,
+DefiLlama Solana DEX volume and Solana Status, score the SOL–BTC spread with a
+robust 30-day median/MAD z-score, and emit a tiered JSON brief (REVIEW / URGENT)
+to Discord.
 
-- **Bounty:** [The Daily Solana Research Formula](https://make.fun/bounty/u-cukimbekk-the-daily-solana-research-formula-6210d10f) (make.fun, pot $2, top 10 paid)
-- **Entry:** [`entry.txt`](./entry.txt) — 598 characters, gate ≤ 600
-- **Program:** [`main.ts`](./main.ts) — writes the entry verbatim to `/output/entry.txt` (fallback `./output/entry.txt`), no network, no dependencies
+- **Entry:** [`entry.txt`](entry.txt) — v5-A1, 590 characters, 5 lines.
+- **Entrypoint:** [`main.ts`](main.ts) — reads `entry.txt` next to itself and
+  writes it verbatim to `/output/entry.txt` (or `./output/entry.txt` as a
+  fallback), validating the 590-char / 590-byte length and a byte-identical
+  SHA-256 round-trip before finishing.
 
-## Run
+Run it with Node:
 
 ```sh
-npx tsx main.ts   # or: node --experimental-strip-types main.ts
-cat /output/entry.txt
+node --experimental-strip-types main.ts
+# or, with a TypeScript runner installed:
+npx tsx main.ts
 ```
-
-## Proof
-
-Submission proof (submission id, claim code, bundle hash, checks) is recorded in `BUKTI-SUBMIT.md`, kept locally with the build and not uploaded to this repo.
-
-## License
-
-MIT — see [LICENSE](./LICENSE).
